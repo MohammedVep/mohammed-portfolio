@@ -15,9 +15,10 @@ export const experienceData: Experience[] = [
     company: "Pie & AI",
     date: "August 2026",
     description: [
-      "Designing proactive solution to give drivers a reward for following rules of the road, so that insurance premiums go down faster based on driving behavior, which means more savings for good drivers instantly, resulting in safer driving habits.",
-      "Building AI powered solution to help identify car insurance rates, so that premiums are decided based on accidents or tickets, which means higher premiums for traffic ticket, resulting in lower traffic violation rate.",
-      "Designing proactive rewards system to lower premiums based on changes made to client’s home, so insurance premiums go down faster based on improvements such as home alarm system, which means more savings for low-risk homeowners, resulting in lower burglary rates"
+      "Built AI model with pathlib powered with python so that company can help drivers find better insurance rates.",
+      "Utilized HTML, JavaScript and Python to build insurance rate generator so drivers can find best rates for car insurance in Ontario market.",
+      "Delivered intake form for prospective clients to provide information they need to determine top auto insurance rate so the AI model can determine top insurance company based on relevant information.",
+      "Prototyped AI agentic tool that analyzes auto insurance quotes across various insurance service providers."
     ]
   }
 ];
