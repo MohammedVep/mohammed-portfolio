@@ -15,10 +15,10 @@ export const experienceData: Experience[] = [
     company: "Pie & AI",
     date: "August 2026",
     description: [
-      "Built AI model with pathlib powered with python so that company can help drivers find better insurance rates.",
-      "Utilized HTML, JavaScript and Python to build insurance rate generator so drivers can find best rates for car insurance in Ontario market.",
-      "Delivered intake form for prospective clients to provide information they need to determine top auto insurance rate so the AI model can determine top insurance company based on relevant information.",
-      "Prototyped AI agentic tool that analyzes auto insurance quotes across various insurance service providers."
+      "Built AI model with pathlib and python to predict optimal insurance rates for drivers.",
+      "Utilized HTML for front end, JavaScript and Python for back end, to build insurance rate generator with superior coverage based on driving behavior and risk profiles.",
+      "Designed and trained model using pathlib and python for InsurTech companies to help find cost efficiency for clients.",
+      "Delivered a full working AI prototype in 24 hours with user facing interface for real time communication."
     ]
   }
 ];
