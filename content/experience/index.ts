@@ -1,6 +1,22 @@
+import { profileData } from '@/content/profile';
 import { Experience } from '@/lib/types';
 
 export const experienceData: Experience[] = [
+  {
+    title: "AI-Native Software Engineering",
+    company: "Zero (zero.university)",
+    date: "Simulated Experience",
+    description: [
+      "Strengthened my software engineering skills through simulated, scenario-based projects covering spec-driven development, API design and testing, AI integration, and stakeholder presentations.",
+      "Shift-swap safety: analyzed 37 shift-swap requests from a store's group chat to help stop swaps that put tired or untrained people on the floor, using Next.js, Supabase, and Spec Kit.",
+      "Guest message triage: designed a workflow that routes urgent guest messages to a person ahead of routine refund questions, using Python, FastAPI, Supabase, and Schemathesis.",
+      "Store sales dashboard: built a live Shopify sales dashboard that answers store owners' questions before they miss a reorder, using TypeScript, Next.js, Recharts, and the Vercel AI SDK."
+    ],
+    link: {
+      url: profileData.zeroProfileUrl,
+      label: "View Zero Portfolio"
+    }
+  },
   {
     title: "Fulfillment Associate",
     company: "Amazon Fulfillment",

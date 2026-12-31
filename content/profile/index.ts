@@ -6,6 +6,7 @@ export const profileData = {
   email: "mohammedvepari@mohammed-vepari.dev",
   githubUrl: "https://github.com/MohammedVep",
   linkedInUrl: "https://www.linkedin.com/in/mohammed-v-2094b222a/",
+  zeroProfileUrl: "https://app.learnwithzero.com/profile/mohammed-vepari-479068",
   resumeUrl: "/Mohammed_Vepari.pdf",
   degreeProofUrl: "/Mohammed_Vepari_BCS_Honours_Degree_Proof.pdf",
   netPulseLiveUrl: "https://netpulsemanage.dev",

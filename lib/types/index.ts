@@ -3,6 +3,10 @@ export interface Experience {
   company: string;
   date: string;
   description: string[];
+  link?: {
+    url: string;
+    label: string;
+  };
 }
 
 export interface Education {

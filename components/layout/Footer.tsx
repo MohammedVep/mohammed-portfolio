@@ -59,6 +59,14 @@ const Footer = () => {
                 LinkedIn
               </a>
               <a
+                href={profileData.zeroProfileUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded border border-neutral-700 px-3 py-2 text-[10px] uppercase tracking-widest text-neutral-300 transition hover:border-emerald-500/60 hover:text-emerald-200"
+              >
+                Zero Portfolio
+              </a>
+              <a
                 href={`mailto:${profileData.email}`}
                 className="rounded border border-emerald-500/40 px-3 py-2 text-[10px] uppercase tracking-widest text-emerald-300 transition hover:border-emerald-300 hover:text-emerald-200"
               >

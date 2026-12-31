@@ -44,6 +44,17 @@ export default function Experience() {
                     <p key={`${item.company}-${detail}`}>- {detail}</p>
                   ))}
                 </div>
+
+                {item.link ? (
+                  <a
+                    href={item.link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-5 inline-block rounded border border-emerald-500/40 px-3 py-2 text-[10px] uppercase tracking-widest text-emerald-300 transition hover:border-emerald-300 hover:text-emerald-200"
+                  >
+                    {item.link.label}
+                  </a>
+                ) : null}
               </MotionDiv>
             ))}
           </div>
