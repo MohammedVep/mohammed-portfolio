@@ -15,8 +15,7 @@ export default function Experience() {
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-white">Experience</h2>
             <p className="mt-2 text-sm text-neutral-400">
-              Operational ownership, reliability awareness, and delivery discipline carried into
-              production-style project work.
+              Applied software projects, a hackathon build, and nearly ten years in operations.
             </p>
           </div>
 
@@ -27,7 +26,7 @@ export default function Experience() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.12 }}
-                className="rounded-2xl border border-neutral-800 bg-neutral-950 p-5 font-mono"
+                className="rounded-2xl border border-neutral-800 bg-neutral-950 p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -39,21 +38,26 @@ export default function Experience() {
                   </span>
                 </div>
 
-                <div className="mt-4 space-y-2 text-sm text-neutral-300">
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-neutral-300">
                   {item.description.map((detail) => (
-                    <p key={`${item.company}-${detail}`}>- {detail}</p>
+                    <li key={`${item.company}-${detail}`}>{detail}</li>
                   ))}
-                </div>
+                </ul>
 
-                {item.link ? (
-                  <a
-                    href={item.link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-5 inline-block rounded border border-emerald-500/40 px-3 py-2 text-[10px] uppercase tracking-widest text-emerald-300 transition hover:border-emerald-300 hover:text-emerald-200"
-                  >
-                    {item.link.label}
-                  </a>
+                {item.links?.length ? (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {item.links.map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-md border border-emerald-500/40 px-3 py-2 text-sm font-semibold text-emerald-300 transition hover:border-emerald-300"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
                 ) : null}
               </MotionDiv>
             ))}

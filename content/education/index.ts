@@ -3,7 +3,7 @@ import { Education } from '@/lib/types';
 export const educationData: Education[] = [
   {
     institution: 'Algoma University',
-    degree: 'Honours Bachelor of Computer Science ',
+    degree: 'Honours Bachelor of Computer Science',
     date: 'Graduated in June 2026',
     gpa: '3.7/4.0',
     honours: true,
@@ -21,7 +21,7 @@ export const educationData: Education[] = [
     ],
     awards: [
       'Algoma University Pathways Scholarship Award - Summit (2024-2025)',
-      'Algoma university Pathways Scholarship Award - Summit (2025-2026)'
+      'Algoma University Pathways Scholarship Award - Summit (2025-2026)'
     ]
   },
   {

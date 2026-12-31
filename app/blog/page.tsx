@@ -18,9 +18,7 @@ export default function BlogPage() {
             Architecture Breakdowns and Incident-Style Deep Dives
           </h1>
           <p className="mt-4 max-w-4xl text-sm leading-relaxed text-neutral-300">
-            These posts follow a strict arc: problem, architecture, failure point, resolution, and
-            business impact. They are written for engineering hiring teams that want production-grade
-            thinking, not tutorial-style demos.
+            Each post covers one design problem: the architecture, what failed, the fix, and the tradeoffs.
           </p>
         </div>
 
@@ -37,17 +35,6 @@ export default function BlogPage() {
               </div>
               <h2 className="mt-3 text-xl font-bold text-neutral-100">{post.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-neutral-300">{post.summary}</p>
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                {post.targetCompanies.map((company) => (
-                  <span
-                    key={`${post.slug}-${company}`}
-                    className="rounded border border-cyan-500/40 bg-cyan-500/10 px-2 py-1 text-[10px] uppercase tracking-widest text-cyan-300"
-                  >
-                    {company}
-                  </span>
-                ))}
-              </div>
 
               <div className="mt-3 space-y-1 text-[11px] text-emerald-300/90">
                 <p>- Problem under hard constraints</p>
@@ -66,24 +53,6 @@ export default function BlogPage() {
             </article>
           ))}
         </div>
-
-        <section className="mt-10 rounded-xl border border-amber-500/30 bg-amber-500/5 p-5 font-mono">
-          <h3 className="text-sm uppercase tracking-[0.3em] text-amber-300">How to Add a New Post</h3>
-          <div className="mt-3 space-y-2 text-sm text-neutral-200">
-            <p>
-              1. Open <code>content/blog/index.ts</code> and add a new object in <code>blogPosts</code>.
-            </p>
-            <p>
-              2. Follow this structure exactly: <code>hook</code> → <code>architecture</code> →{" "}
-              <code>stressTest</code> → <code>bottleneckResolution</code> →{" "}
-              <code>businessImpact</code>.
-            </p>
-            <p>
-              3. Add optional stress-test screenshots to <code>public/</code> and set{" "}
-              <code>stressTest.screenshotUrl</code>.
-            </p>
-          </div>
-        </section>
       </div>
     </main>
   );

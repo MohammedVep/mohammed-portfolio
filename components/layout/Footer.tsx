@@ -1,14 +1,11 @@
 import { profileData } from "@/content/profile";
 
 const quickLinks = [
-  { href: "/#featured-systems", label: "Flagship Systems" },
-  { href: "/#system-designs", label: "System Design Docs" },
-  { href: "/#projects", label: "Additional Projects" },
-  { href: "/#runbooks", label: "Architecture and Runbooks" },
+  { href: "/#featured-systems", label: "Featured Projects" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "More Projects" },
   { href: "/blog", label: "Engineering Blog" },
-  { href: "/#skills", label: "Technical Skills" },
-  { href: "/#improvements", label: "Recent Updates" },
-  { href: "/referral", label: "Why Refer Mohammed" },
+  { href: "/referral", label: "For Referrers" },
 ];
 
 const Footer = () => {
@@ -19,8 +16,7 @@ const Footer = () => {
           <div>
             <p className="text-xs uppercase tracking-[0.35em] text-emerald-500">Portfolio</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-400">
-              Systems and infrastructure portfolio with production-style projects, architecture docs,
-              and incident-style engineering writing.
+              Backend and cloud projects with live demos, source code, and design notes.
             </p>
           </div>
 
@@ -77,8 +73,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-8 border-t border-neutral-900 pt-5 text-xs text-neutral-500">
-          &copy; {new Date().getFullYear()} {profileData.name}. Built to surface live systems,
-          architecture decisions, and incident-style engineering writing.
+          &copy; {new Date().getFullYear()} {profileData.name}
         </div>
       </div>
     </footer>

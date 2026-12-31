@@ -51,26 +51,25 @@ export const projectsData: PortfolioProject[] = [
     title: "NetPulse: Distributed Uptime Monitoring SaaS",
     projectType: "Distributed Systems & Cloud APIs",
     description:
-      "Zero-trust distributed uptime monitoring platform with hardened database pooling and secure inter-region checker communication.",
+      "Multi-tenant uptime monitoring platform that checks endpoints from four AWS regions and manages incidents from detection to recovery.",
     whyItMatters:
-      "Demonstrates secure and high-concurrency monitoring architecture with reliability controls that stay stable under aggressive regional write spikes.",
+      "Monitoring is only useful if people trust the alerts, so the design focuses on reducing false alarms and not losing check results.",
     architectureSummary:
-      "mTLS regional checkers -> queue -> monitoring engine -> PgBouncer + Postgres/Redis -> status dashboard + incident lifecycle.",
-    metrics: "PgBouncer + mTLS | 10k+ Regional Write Spike Validation",
+      "EventBridge schedule -> SQS -> Lambda probes in four regions -> DynamoDB -> incident lifecycle -> alerts + live dashboard.",
+    metrics: "4-Region Checks | 10,000-Event Failure Drill | 0 Events Lost",
     impactMetrics: [
-      "Implemented PgBouncer for advanced PostgreSQL connection pooling, preventing database connection exhaustion during 10,000+ concurrent regional worker write load tests.",
-      "Enforced Zero-Trust architecture by establishing Mutual TLS (mTLS) encryption between distributed regional checkers and the centralized monitoring engine.",
-      "P95 check-to-dashboard update latency maintained strictly under 45ms during aggressive JMeter staging validation runs.",
-      "Expanded the product story beyond staged load validation with Phase 2 onboarding/demo-access work and a Phase 3 real-user evidence plan.",
+      "Failure drill (March 2026): with 2 of 4 workers stopped mid-run, all 10,000 events were processed, including 3,684 replayed from the dead-letter queue.",
+      "Database drill: a separate PostgreSQL and PgBouncer test stack completed 10,000 of 10,000 writes at about 5,500 writes per second.",
+      "Security drill: the mTLS queue rejected a worker that had no client certificate.",
+      "Added self-service registration, login, and a read-only public demo.",
     ],
-    tags: ["Next.js", "Node.js", "PostgreSQL", "PgBouncer", "mTLS", "Docker"],
+    tags: ["Next.js", "TypeScript", "AWS Lambda", "SQS", "DynamoDB", "AWS CDK"],
     hardProblem:
       "Deliver trustworthy uptime checks and incident alerts without flooding users with false positives or delayed notifications.",
     architecture: `graph TD
   Checkers[Regional Check Workers]-->Queue[Job Queue]
   Queue-->Engine[Monitoring Engine]
-  Engine-->Store[(PostgreSQL)]
-  Engine-->Cache[(Redis)]
+  Engine-->Store[(DynamoDB)]
   Store-->Dashboard[Status Dashboard]
   Engine-->Alerts[Incident Alerts]`,
     tradeoffs: [
@@ -89,7 +88,7 @@ export const projectsData: PortfolioProject[] = [
     ],
     implementationNotes: {
       ownerSummary:
-        "I use NetPulse as my main proof-of-work because it connects monitoring, queueing, pooling, authentication, and incident UX into one system instead of a single isolated demo.",
+        "I use NetPulse as my main proof-of-work because it connects monitoring, queueing, authentication, and incident UX into one system instead of a single isolated demo.",
       hardLesson:
         "The main lesson was that alerting is a trust problem: retry windows, debounce rules, and incident lifecycle state matter as much as detecting downtime.",
       nextEnhancement:
@@ -98,7 +97,7 @@ export const projectsData: PortfolioProject[] = [
     behavioralSignals: [
       "Built failure-handling logic with retries and alert debouncing.",
       "Documented reliability/cost tradeoffs for retention and probing intervals.",
-      "Shipped live system plus docs so reviewers can validate claims quickly.",
+      "Shipped live system plus docs so visitors can validate claims quickly.",
     ],
     productionCapabilities: [
       "Tenant-aware authentication and onboarding via Cognito registration + login.",
@@ -106,22 +105,22 @@ export const projectsData: PortfolioProject[] = [
       "Multi-region probe workflow with incident lifecycle and alert deduplication controls.",
     ],
     recentUpdates: [
-      "Cut over reviewer access to netpulsemanage.dev so the live NetPulse path uses a dedicated production-style domain.",
+      "Cut over public access to netpulsemanage.dev so the live NetPulse path uses a dedicated production-style domain.",
       "Added dedicated registration with Cognito email verification and full login flow for production-style onboarding.",
-      "Introduced public read-only demo API mode so external reviewers can evaluate functionality without tenant credentials.",
+      "Introduced public read-only demo API mode so external visitors can evaluate functionality without tenant credentials.",
       "Expanded integration test + deployment workflows for stronger end-to-end operational confidence.",
-      "Linked NetPulse into the cross-project production architecture upgrade log so pooling, mTLS, queueing, and incident lifecycle decisions are easier to verify.",
+      "Linked NetPulse into the cross-project production architecture upgrade log so queueing and incident lifecycle decisions are easier to verify.",
     ],
     phaseImprovements: [
       {
         phase: "Phase 2",
-        title: "Production Onboarding + Reviewer-Safe Demo Access",
+        title: "Production Onboarding + Read-Only Demo Access",
         status: "Implemented",
         summary:
           "Strengthened NetPulse from an architecture demo into a reviewable SaaS workflow with Cognito registration, email verification, login, and demo-safe access paths.",
         bullets: [
           "Added tenant-aware registration and login flow so the system can be evaluated like a real monitoring product.",
-          "Introduced read-only demo API behavior for external reviewers without exposing privileged user actions.",
+          "Introduced read-only demo API behavior for external visitors without exposing privileged user actions.",
           "Expanded deployment and integration validation around the onboarding and monitoring paths.",
         ],
         proofHref: "/system-design/netpulse",
@@ -135,8 +134,8 @@ export const projectsData: PortfolioProject[] = [
           "Moves NetPulse from staged validation language toward verifiable live-product evidence through public status pages, timestamped uptime summaries, and safer demo-mode boundaries.",
         bullets: [
           "Expose public status pages that hide private owner data while showing uptime, incidents, and last-check time.",
-          "Keep demo mode isolated so reviewers can inspect behavior without mutating privileged tenant data.",
-          "Differentiate real usage evidence from staged JMeter/load-test validation in portfolio copy.",
+          "Keep demo mode isolated so visitors can inspect behavior without mutating privileged tenant data.",
+          "Report real usage separately from load-test results.",
         ],
         proofHref: "/blog/netpulse-incident-noise-reduction",
         proofLabel: "Read Incident Writeup",
@@ -151,7 +150,7 @@ export const projectsData: PortfolioProject[] = [
         url: "/blog/portfolio-production-architecture-upgrades",
       },
       {
-        label: "Read ADR: Connection Pooling Tradeoffs",
+        label: "Read: Reducing Alert Noise",
         url: "/blog/netpulse-incident-noise-reduction",
       },
     ],
@@ -214,7 +213,7 @@ export const projectsData: PortfolioProject[] = [
     ],
     recentUpdates: [
       "Published a live deployment link to make academic project outcomes directly reviewable.",
-      "Added the Fall 2025 COSC 4086 project report PDF for reviewers who want the full academic writeup.",
+      "Added the Fall 2025 COSC 4086 project report PDF for visitors who want the full academic writeup.",
       "Added a dedicated system design doc page to explain architecture and performance decisions.",
       "Linked the project into the production upgrade log as the product-facing example: Supabase auth, indexed search, and responsive UX.",
     ],
@@ -239,18 +238,18 @@ export const projectsData: PortfolioProject[] = [
     description:
       "Zero-trust service-mesh control plane for monitoring service-to-service traffic, policy decisions, audit events, alerts, and AutoScaleOS export health.",
     whyItMatters:
-      "Shows recruiters a security-aware backend system: service topology, policy bundles, denied traffic, rate limits, auth failures, and audit traces are visible in one operational dashboard.",
+      "Makes service security visible: service topology, policy bundles, denied traffic, rate limits, auth failures, and audit traces are visible in one operational dashboard.",
     architectureSummary:
       "sentinel-mesh.cloud -> mesh dashboard -> gateway audit stream -> policy bundle evaluator -> service trust map -> alerts + metrics summary -> AutoScaleOS export link.",
     metrics: "Zero-Trust Mesh | Policy Audit Stream | Security Metrics Dashboard",
     impactMetrics: [
-      "Built a reviewer-facing zero-trust control-plane dashboard that surfaces active requests, allowed traffic, blocked traffic, rate limits, and authentication failures.",
+      "Built a zero-trust control-plane dashboard that surfaces active requests, allowed traffic, blocked traffic, rate limits, and authentication failures.",
       "Modeled service trust relationships across auth, billing, workflow, and monitoring services with policy-version history and violation tracking.",
       "Connected service-mesh metrics to AutoScaleOS status so security events, routing fallback, and scaling export health can be reviewed together.",
     ],
     tags: ["React", "TypeScript", "Service Mesh", "Zero Trust", "Policy Engine", "Observability"],
     hardProblem:
-      "Make distributed service security understandable without forcing reviewers to read raw gateway logs or policy files first.",
+      "Make distributed service security understandable without forcing visitors to read raw gateway logs or policy files first.",
     architecture: `graph LR
   Dashboard[SentinelMesh Dashboard]-->Gateway[Gateway Audit Stream]
   Gateway-->Policy[Policy Bundle Evaluator]
@@ -259,7 +258,7 @@ export const projectsData: PortfolioProject[] = [
   Gateway-->Metrics[Security Metrics Summary]
   Metrics-->AutoScale[AutoScaleOS Export Health]`,
     tradeoffs: [
-      "A rich mesh dashboard improves reviewer comprehension, but every panel must map back to a concrete runtime signal to avoid becoming decorative.",
+      "A rich mesh dashboard makes the system easier to understand, but every panel must map back to a concrete runtime signal to avoid becoming decorative.",
       "Strict deny/rate-limit visibility improves security posture, but the UI must separate policy failures from authentication failures for faster triage.",
       "Linking SentinelMesh to AutoScaleOS improves cross-system story, but it also requires clear boundaries between security decisions and scaling decisions.",
     ],
@@ -271,15 +270,15 @@ export const projectsData: PortfolioProject[] = [
     highlights: [
       "Published a live SentinelMesh deployment at sentinel-mesh.cloud.",
       "Exposes service trust map, real-time alerts, policy violations, policy versions, and audit stream panels.",
-      "Frames security work as operational evidence: reviewers can inspect what was allowed, blocked, and exported.",
+      "Frames security work as operational evidence: visitors can inspect what was allowed, blocked, and exported.",
     ],
     implementationNotes: {
       ownerSummary:
         "I built SentinelMesh to make zero-trust service communication visible: not just whether services call each other, but whether those calls satisfy policy, auth, and rate-limit expectations.",
       hardLesson:
-        "The lesson is that security dashboards need explainability. A blocked request is only useful if the reviewer can see the actor, target, rule path, and trace quickly.",
+        "The lesson is that security dashboards need explainability. A blocked request is only useful if the user can see the actor, target, rule path, and trace quickly.",
       nextEnhancement:
-        "Next I would add a signed policy diff viewer so reviewers can compare policy bundle versions and see exactly why a route changed from allowed to denied.",
+        "Next I would add a signed policy diff viewer so visitors can compare policy bundle versions and see exactly why a route changed from allowed to denied.",
     },
     behavioralSignals: [
       "Built security controls as observable product behavior instead of hidden backend-only logic.",
@@ -288,7 +287,7 @@ export const projectsData: PortfolioProject[] = [
     ],
     productionCapabilities: [
       "Service trust map with policy-driven allow relationships.",
-      "Audit stream, alert list, and policy violation surfaces for reviewer inspection.",
+      "Audit stream, alert list, and policy violation surfaces for inspection.",
       "AutoScaleOS export-health panel that shows cross-system operational integration.",
     ],
     recentUpdates: [
@@ -314,7 +313,7 @@ export const projectsData: PortfolioProject[] = [
       "Implemented queue-depth-driven scaling with a minimum execution-worker capacity of zero, removing idle worker allocation while keeping request intake available.",
       "Designed the wake-up path so queued jobs remain durable while ECS/Fargate starts capacity and workers pass readiness checks before execution.",
       "Added cooldown, hysteresis, bounded retries, and DLQ recovery to reduce scale thrashing and protect jobs across cold starts.",
-      "Engineered a self-healing queue ecosystem using Redis Dead Letter Queues (DLQ) and AWS EventBridge cron triggers, achieving 100% payload recovery during staged network partition drills.",
+      "Engineered a self-healing queue ecosystem using Redis Dead Letter Queues (DLQ) and AWS EventBridge cron triggers, so failed jobs can be replayed instead of lost.",
     ],
     tags: ["Node.js", "AWS ECS/Fargate", "CloudWatch", "EventBridge", "Terraform (IaC)", "FinOps"],
     hardProblem:
@@ -353,7 +352,7 @@ export const projectsData: PortfolioProject[] = [
       hardLesson:
         "The important lesson was that scale-to-zero is a queue and readiness problem: saving idle capacity is only safe when work remains durable and cold workers cannot receive traffic too early.",
       nextEnhancement:
-        "Next I would add a visible job timeline with queued, running, completed, failed, and DLQ states so reviewers can watch the lifecycle instead of only seeing the API response.",
+        "Next I would add a visible job timeline with queued, running, completed, failed, and DLQ states so visitors can watch the lifecycle instead of only seeing the API response.",
     },
     behavioralSignals: [
       "Designed around safe defaults for sandboxing and bounded retries.",
@@ -368,8 +367,8 @@ export const projectsData: PortfolioProject[] = [
     ],
     recentUpdates: [
       "Added scale-to-zero for eligible execution workers while preserving an available control plane and durable queued jobs.",
-      "Documented the scale-from-zero wake path, cooldown safeguards, and cold-start tradeoff for technical reviewers.",
-      "Cut over Cloud Sandbox reviewer access to cloudsandbox.space so the live execution path uses a dedicated production-style domain.",
+      "Documented the scale-from-zero wake path, cooldown safeguards, and cold-start tradeoff for technical visitors.",
+      "Cut over Cloud Sandbox public access to cloudsandbox.space so the live execution path uses a dedicated production-style domain.",
       "Introduced Terraform-governed dual-endpoint model for control plane and execution API traffic separation.",
       "Expanded Cloud Sandbox scope into a mini Replit/Judge0-style platform with async queue-worker execution and tenant quota controls.",
       "Added stronger sandbox controls: bounded runtime resources, idempotent job handling, and audit visibility.",
@@ -423,7 +422,7 @@ export const projectsData: PortfolioProject[] = [
       "Scale-to-zero reduces idle allocation for eligible workers, but introduces cold-start latency for the first request after inactivity.",
       "A zero minimum is unsafe for every workload, so stateful and latency-sensitive services retain an explicit replica floor.",
       "Centralizing specs, metrics, plans, and events in Redis simplifies the demo control plane, but production systems would need stricter persistence and retention policies.",
-      "Combining UI and API in one deployable artifact improves reviewer accessibility, while keeping clear API boundaries preserves platform-engineering credibility.",
+      "Combining UI and API in one deployable artifact makes the demo easier to reach, while keeping clear API boundaries preserves platform-engineering credibility.",
     ],
     invariants: [
       "Scaling recommendations account for worker health before increasing desired capacity.",
@@ -434,7 +433,7 @@ export const projectsData: PortfolioProject[] = [
     ],
     highlights: [
       "Published a live AutoScale OS deployment at autoscale-os.dev.",
-      "Built recruiter-readable panels for autoscaling control loop, deployment orchestration, worker scheduling, and cloud stack decisions.",
+      "Built readable panels for autoscaling control loop, deployment orchestration, worker scheduling, and cloud stack decisions.",
       "Exposed `/metrics` and `/readiness` concepts as first-class operational surfaces.",
     ],
     implementationNotes: {
@@ -443,7 +442,7 @@ export const projectsData: PortfolioProject[] = [
       hardLesson:
         "The main lesson is that autoscaling is a safety problem, not just a formula. Downscaling and cap decisions need guardrails because infrastructure can fail faster than dashboards update.",
       nextEnhancement:
-        "Next I would add a replayable scaling scenario that shows the control loop before, during, and after a burst so reviewers can inspect the decision timeline.",
+        "Next I would add a replayable scaling scenario that shows the control loop before, during, and after a burst so visitors can inspect the decision timeline.",
     },
     behavioralSignals: [
       "Framed autoscaling decisions around safety, health, and explainability.",
@@ -457,10 +456,10 @@ export const projectsData: PortfolioProject[] = [
       "Prometheus-style `/metrics` and `/readiness` surfaces for operational validation.",
     ],
     recentUpdates: [
-      "Added recruiter-readable scale-to-zero and scale-from-zero states with explicit workload eligibility and cold-start tradeoffs.",
+      "Added readable scale-to-zero and scale-from-zero states with explicit workload eligibility and cold-start tradeoffs.",
       "Added guardrails for idle windows, cooldown, queue-backed wake-up, readiness, and workload-specific replica floors.",
       "Added AutoScale OS to the portfolio with live custom-domain access and a dedicated system-design page.",
-      "Positioned AutoScale OS as the Java/Kubernetes/Redis platform orchestration project for recruiters reviewing backend infrastructure fit.",
+      "Positioned AutoScale OS as the Java/Kubernetes/Redis platform orchestration project.",
       "Documented autoscaling, worker scheduling, deployment events, metrics, and readiness as the main evidence path.",
     ],
     liveUrl: "https://autoscale-os.dev",
@@ -512,7 +511,7 @@ export const projectsData: PortfolioProject[] = [
     ],
     implementationNotes: {
       ownerSummary:
-        "This project helped me practice turning changing backend state into a dashboard that a reviewer can understand quickly without reading the source first.",
+        "This project helped me practice turning changing backend state into a dashboard that a user can understand quickly without reading the source first.",
       hardLesson:
         "The hard part was deciding what to show and what to hide, because real-time systems can become noisy if every event is treated as equally important.",
       nextEnhancement:
@@ -529,7 +528,7 @@ export const projectsData: PortfolioProject[] = [
       "WebSocket-based low-latency telemetry push with operational observability hooks.",
     ],
     recentUpdates: [
-      "Cut over the public dashboard to realtimedashboard.dev so reviewers use a dedicated production-style domain instead of the old S3 website URL.",
+      "Cut over the public dashboard to realtimedashboard.dev so visitors use a dedicated production-style domain instead of the old S3 website URL.",
       "Added event-time ordering, idempotency dedupe, and late-arrival correction for robust stream semantics.",
       "Introduced adaptive backpressure controls and streaming analytics signal generation for high-throughput conditions.",
       "Expanded operations readiness with CloudWatch alarms/dashboard integration and real-time WebSocket push.",
@@ -668,7 +667,7 @@ export const projectsData: PortfolioProject[] = [
     invariants: [
       "Generated summaries remain tied to explicit project evidence instead of free-form unsupported claims.",
       "Output structure is stable enough for quick skim and comparison across roles.",
-      "Live UI remains usable without forcing the reviewer through a multi-step workflow.",
+      "Live UI remains usable without a multi-step workflow.",
     ],
     highlights: [
       "Cut over the public deployment to sharedaigateway.com on an ECS Express Mode service path.",
@@ -677,7 +676,7 @@ export const projectsData: PortfolioProject[] = [
     ],
     implementationNotes: {
       ownerSummary:
-        "This is an applied AI product, but I want it to read like software engineering: parsing, grounding, structured output, deployment tradeoffs, and reviewer-friendly UX.",
+        "This is an applied AI product, but I want it to read like software engineering: parsing, grounding, structured output, deployment tradeoffs, and clear UX.",
       hardLesson:
         "The lesson was that an AI feature hurts credibility if it feels generic, so the useful work is grounding output in real project evidence and keeping the default portfolio clear without requiring the tool.",
       nextEnhancement:

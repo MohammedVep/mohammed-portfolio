@@ -5,12 +5,11 @@ import { useState } from "react";
 import { profileData } from "@/content/profile";
 
 const navLinks = [
-  { href: "/#featured-systems", label: "Flagship" },
-  { href: "/#system-designs", label: "Design Docs" },
-  { href: "/referral", label: "Why Refer" },
-  { href: "/#runbooks", label: "Runbooks" },
-  { href: "/blog", label: "Blog" },
+  { href: "/#featured-systems", label: "Projects" },
+  { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Skills" },
+  { href: "/#education", label: "Education" },
+  { href: "/blog", label: "Blog" },
   { href: "/#contact", label: "Contact" },
 ];
 

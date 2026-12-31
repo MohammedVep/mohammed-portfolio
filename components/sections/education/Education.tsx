@@ -5,10 +5,10 @@ import { educationData } from '@/content/education';
 
 export default function Education() {
   return (
-    <section className="py-20 border-t border-neutral-900 bg-black">
+    <section id="education" className="py-16 border-t border-neutral-900 bg-black">
       <div className="container mx-auto px-6">
-        <h2 className="text-xs font-mono text-emerald-500 uppercase tracking-[0.5em] mb-12 text-center">
-          Academic_Foundation
+        <h2 className="mb-8 text-3xl font-bold text-white">
+          Education
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {educationData.map((edu, index) => (
@@ -32,7 +32,7 @@ export default function Education() {
                 </div>
                 {edu.honours && (
                   <div className="text-[10px] text-neutral-400 uppercase tracking-widest">
-                    {'// Honours degree'}
+                    Honours
                   </div>
                 )}
               </div>

@@ -7,23 +7,15 @@ export const experienceData: Experience[] = [
     company: "Zero (zero.university)",
     date: "Simulated Experience",
     description: [
-      "Strengthened my software engineering skills through simulated, scenario-based projects covering spec-driven development, API design and testing, AI integration, and stakeholder presentations.",
-      "Shift-swap safety: analyzed 37 shift-swap requests from a store's group chat to help stop swaps that put tired or untrained people on the floor, using Next.js, Supabase, and Spec Kit.",
-      "Guest message triage: designed a workflow that routes urgent guest messages to a person ahead of routine refund questions, using Python, FastAPI, Supabase, and Schemathesis.",
-      "Store sales dashboard: built a live Shopify sales dashboard that answers store owners' questions before they miss a reorder, using TypeScript, Next.js, Recharts, and the Vercel AI SDK."
+      "Shift-swap safety: built a board that checks 37 shift-swap requests against a store's posted schedule and approves, blocks, or holds each one with the reason. Next.js, Supabase.",
+      "Guest message triage: built a service that routes urgent guest messages to a person ahead of routine refund questions. Python, FastAPI, Supabase.",
+      "Store sales dashboard: built a dashboard that answers a store owner's plain-English questions about their orders with a short answer and a chart. TypeScript, Next.js, Vercel AI SDK."
     ],
-    link: {
-      url: profileData.zeroProfileUrl,
-      label: "View Zero Portfolio"
-    }
-  },
-  {
-    title: "Fulfillment Associate",
-    company: "Amazon Fulfillment",
-    date: "October 2016 - Present",
-    description: [
-      "At Amazon Fulfillment, I worked very well in high volume fulfillment operations in a fast-paced environment where accuracy, safety, and consistent execution of warehouse work can impact customer experience. I process, and prepare customer orders quickly while following safety, and quality requirements.",
-      "Over nearly ten years, I worked in changing workloads, priorities, and met different business needs. I was able to adapt quickly as order volumes skyrocket, assignments change and if teams need support in different areas ensuring work is done during high demanding periods such as prime and peak."
+    links: [
+      { url: profileData.zeroProfileUrl, label: "Zero Portfolio" },
+      { url: "https://github.com/MohammedVep/st-swap", label: "Shift-Swap Code" },
+      { url: "https://github.com/MohammedVep/airbnb-agent", label: "Triage Code" },
+      { url: "https://github.com/MohammedVep/merchant-analytics-dashboard", label: "Dashboard Code" }
     ]
   },
   {
@@ -31,10 +23,19 @@ export const experienceData: Experience[] = [
     company: "Pie & AI",
     date: "August 2026",
     description: [
-      "Built AI model with pathlib and python to predict optimal insurance rates for drivers.",
-      "Utilized HTML for front end, JavaScript and Python for back end, to build insurance rate generator with superior coverage based on driving behavior and risk profiles.",
-      "Designed and trained model using pathlib and python for InsurTech companies to help find cost efficiency for clients.",
-      "Delivered a full working AI prototype in 24 hours with user facing interface for real time communication."
+      "Delivered a working prototype in 24 hours: an insurance-shopping agent that takes a driver's details once and works through Ontario auto insurance sources.",
+      "Built the Python and FastAPI backend and a web interface for comparing results.",
+      "Mapped 60 insurers to 52 distinct rate sources, so the same price is not counted twice, and recorded evidence for each verified result."
+    ],
+    links: [{ url: "https://github.com/MohammedVep/InsurTech", label: "Code" }]
+  },
+  {
+    title: "Fulfillment Associate",
+    company: "Amazon Fulfillment",
+    date: "October 2016 - Present",
+    description: [
+      "Process and prepare customer orders in a high-volume, fast-paced operation while meeting safety, accuracy, and quality requirements.",
+      "Nearly ten years of adapting to changing workloads and supporting other teams through peak periods such as Prime and the holidays, alongside completing a diploma and an honours degree."
     ]
   }
 ];

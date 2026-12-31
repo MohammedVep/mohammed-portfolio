@@ -7,17 +7,6 @@ const additionalProjectIds = [
   "moveysplash",
 ] as const;
 
-const additionalPositioning: Record<(typeof additionalProjectIds)[number], string> = {
-  "mini-load-balancer":
-    "Go networking fundamentals and failure-handling proof; kept lower so the page stays focused on current platform/security systems.",
-  "realtime-transit-telemetry":
-    "Realtime dashboard and stream-correctness proof; useful support evidence, but secondary to the core backend/platform brand.",
-  "ai-job-match-analysis":
-    "Applied AI product proof; kept lower so AI does not distract from the stronger infrastructure and backend signal.",
-  moveysplash:
-    "Academic full-stack product proof; useful for product delivery context, but lower priority than infra/backend systems.",
-};
-
 const linkClass =
   "rounded border px-3 py-2 text-[10px] uppercase tracking-widest transition";
 
@@ -29,23 +18,13 @@ export default function Projects() {
   return (
     <section id="projects" className="border-t border-neutral-900 bg-black py-20">
       <div className="container mx-auto px-6">
-        <div className="mx-auto mb-10 max-w-3xl text-center">
-          <p className="mb-3 text-xs font-mono uppercase tracking-[0.45em] text-neutral-500">
-            Additional_Projects
-          </p>
-          <h2 className="text-2xl font-bold text-white">Supporting Work, Kept Below the Main Proof</h2>
-          <p className="mt-4 text-sm leading-relaxed text-neutral-300">
-            These projects are still useful proof, but they are intentionally lower on the page so
-            recruiters first see the four strongest backend/platform systems: NetPulse, Cloud
-            Sandbox, AutoScale OS, and SentinelMesh.
-          </p>
-        </div>
+        <h2 className="mb-8 text-3xl font-bold text-white">More Projects</h2>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {additionalProjects.map((project) => (
             <article
               key={project.id}
-              className="flex h-full flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-950 p-5 font-mono"
+              className="flex h-full flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-950 p-5"
             >
               <div>
                 <p className="text-[10px] uppercase tracking-widest text-cyan-300/90">
@@ -53,10 +32,7 @@ export default function Projects() {
                 </p>
                 <h3 className="mt-3 text-lg font-bold text-neutral-100">{project.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-neutral-300">
-                  {project.whyItMatters}
-                </p>
-                <p className="mt-3 rounded border border-neutral-800 bg-black p-3 text-[11px] leading-relaxed text-neutral-400">
-                  {additionalPositioning[project.id as (typeof additionalProjectIds)[number]]}
+                  {project.description}
                 </p>
 
                 <div className="mt-4 space-y-2 text-[11px] text-emerald-300/90">

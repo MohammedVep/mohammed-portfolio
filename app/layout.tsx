@@ -10,10 +10,19 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const title = `${profileData.name} | ${profileData.title}`;
+
 export const metadata: Metadata = {
-  title: `${profileData.name} | Systems and Infrastructure Engineer`,
-  description:
-    "Systems and infrastructure portfolio featuring flagship distributed systems, architecture runbooks, and incident-style engineering blog posts.",
+  metadataBase: new URL("https://mohammed-vepari.dev"),
+  title,
+  description: profileData.summary,
+  openGraph: {
+    title,
+    description: profileData.summary,
+    url: "/",
+    siteName: profileData.name,
+    type: "website",
+  },
 };
 
 export default function RootLayout({

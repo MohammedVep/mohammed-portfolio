@@ -11,7 +11,6 @@ export type BlogPost = {
   summary: string;
   publishedAt: string;
   readTimeMinutes: number;
-  targetCompanies: string[];
   tags: string[];
   hook: {
     problem: string;
@@ -64,7 +63,6 @@ export const blogPosts: BlogPost[] = [
       "How I added scale-to-zero to eligible worker workloads while keeping accepted jobs durable and making cold-start recovery explicit.",
     publishedAt: "2026-07-12",
     readTimeMinutes: 8,
-    targetCompanies: ["Amazon", "Veeva", "Canonical", "Platform Engineering Teams"],
     tags: ["Scale to Zero", "Kubernetes", "AWS ECS", "Queues", "Reliability", "FinOps"],
     hook: {
       problem:
@@ -145,7 +143,6 @@ export const blogPosts: BlogPost[] = [
       "How I upgraded the portfolio apps from isolated demos into reviewable production-style systems with clearer runtime boundaries, system design docs, and live evidence paths.",
     publishedAt: "2026-06-08",
     readTimeMinutes: 12,
-    targetCompanies: ["Veeva", "Amazon", "Stripe", "Canonical"],
     tags: ["System Design", "AWS", "Reliability", "Observability", "Platform Engineering"],
     hook: {
       problem:
@@ -164,7 +161,7 @@ export const blogPosts: BlogPost[] = [
   Portfolio-->LoadBalancer[Edge Balancer]
   Portfolio-->AI[AI Gateway Platform]
   Portfolio-->Product[moveYSplash Product Prototype]
-  NetPulse-->NetPulseOps[PgBouncer / mTLS / Incident Lifecycle]
+  NetPulse-->NetPulseOps[SQS / Lambda / Incident Lifecycle]
   CCEE-->ExecutionOps[ALB API / Queue / DLQ / Worker Isolation]
   Transit-->TransitOps[Event-Time Ordering / Backpressure / WebSocket Push]
   LoadBalancer-->LBOps[Regular ECS / Consul / pprof / Prometheus]
@@ -184,7 +181,7 @@ export const blogPosts: BlogPost[] = [
       breakingPoint:
         "The old portfolio risk was not a code failure; it was an evidence failure. Strong apps were present, but the reviewer still had to connect deployment changes, architecture decisions, and upgrade history manually.",
       evidence: [
-        "NetPulse now leads the homepage with queue-based monitoring, PgBouncer pooling, mTLS checker traffic, and incident lifecycle controls.",
+        "NetPulse now leads the homepage with queue-based monitoring and incident lifecycle controls, with PgBouncer and mTLS covered by separate drills.",
         "Cloud Sandbox is positioned as a live custom-domain execution platform with asynchronous queue/DLQ recovery and worker isolation.",
         "Edge Balancer is separated from App Runner-era language and now explains why regular ECS fits a networking-heavy Go service.",
         "AI Gateway Platform is framed as an evidence-grounded AI product on ECS Express Mode instead of a generic recruiter gimmick.",
@@ -256,7 +253,6 @@ export const blogPosts: BlogPost[] = [
       "Why App Runner was useful for first delivery, where it stopped fitting these workloads, how I moved AI Gateway Platform to ECS Express Mode and Edge Balancer to regular ECS, and which AWS alternatives remained viable.",
     publishedAt: "2026-04-01",
     readTimeMinutes: 11,
-    targetCompanies: ["Amazon", "Canonical", "Veeva", "Stripe"],
     tags: ["AWS", "ECS", "App Runner", "Migration", "Go", "LLM Systems", "Platform Engineering"],
     hook: {
       problem:
@@ -346,7 +342,6 @@ export const blogPosts: BlogPost[] = [
       "How I shifted from request-coupled execution to queue-worker isolation to keep execution throughput stable under burst traffic.",
     publishedAt: "2026-03-07",
     readTimeMinutes: 9,
-    targetCompanies: ["Amazon", "Stripe", "DoorDash"],
     tags: ["AWS", "Queues", "Platform Engineering", "Reliability", "TypeScript"],
     hook: {
       problem:
@@ -425,7 +420,6 @@ export const blogPosts: BlogPost[] = [
       "A breakdown of how I hardened a Go-based Edge Balancer against backend flapping with health-aware routing and controlled retry behavior.",
     publishedAt: "2026-03-06",
     readTimeMinutes: 8,
-    targetCompanies: ["Canonical", "DoorDash", "Amazon"],
     tags: ["Go", "Distributed Systems", "Concurrency", "Load Balancing", "Observability"],
     hook: {
       problem:
@@ -502,7 +496,6 @@ export const blogPosts: BlogPost[] = [
       "How I designed incident lifecycle rules and alert deduplication in NetPulse to keep uptime signals trustworthy.",
     publishedAt: "2026-03-05",
     readTimeMinutes: 7,
-    targetCompanies: ["Veeva", "Intuit", "GM", "Amazon"],
     tags: ["Monitoring", "Incident Management", "SaaS", "Reliability", "Observability"],
     hook: {
       problem:
@@ -516,8 +509,7 @@ export const blogPosts: BlogPost[] = [
       diagram: `graph TD
   Workers[Regional Probe Workers]-->Queue[Check Queue]
   Queue-->Engine[Monitoring Engine]
-  Engine-->Store[(Postgres)]
-  Engine-->Cache[(Redis)]
+  Engine-->Store[(DynamoDB)]
   Engine-->Incidents[Incident Lifecycle]
   Incidents-->Alerts[Alert Pipeline]
   Store-->Dashboard[Status Dashboard]`,
@@ -534,9 +526,9 @@ export const blogPosts: BlogPost[] = [
       breakingPoint:
         "Naive incident triggering generated duplicate notifications and noisy state churn for short-lived failures.",
       evidence: [
-        "PgBouncer connection pooling prevented Postgres exhaustion during 10,000+ concurrent regional write load tests.",
-        "mTLS enforcement secured regional checker communication with zero-trust service identity.",
-        "P95 check-to-dashboard update latency held under 45ms in staged validation runs.",
+        "In a separate PostgreSQL and PgBouncer drill, 10,000 of 10,000 writes completed at a write concurrency of 1,000.",
+        "In a separate mTLS queue drill, a worker without a client certificate was rejected.",
+        "With 2 of 4 drill workers stopped mid-run, all 10,000 events were processed, including 3,684 replayed from the dead-letter queue.",
         "Incident lifecycle became auditable from detection through resolution.",
       ],
     },

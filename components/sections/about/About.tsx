@@ -5,7 +5,7 @@ import { profileData } from "@/content/profile";
 
 const operatingPrinciples = [
   "Design for failure first, then optimize for speed.",
-  "Publish measurable impact, not vague implementation claims.",
+  "Test the failure paths, not just the happy path.",
   "Document architecture and tradeoffs so teams can reason quickly.",
 ];
 
@@ -19,12 +19,10 @@ export default function About() {
       <section id="about" className="border-t border-neutral-900 bg-black py-20">
         <div className="container mx-auto px-6">
           <div className="mx-auto max-w-5xl rounded-2xl border border-neutral-800 bg-neutral-950 p-6">
-            <p className="text-xs uppercase tracking-[0.35em] text-emerald-500">Engineer_Profile</p>
-            <h2 className="mt-3 text-3xl font-bold text-white">Systems Mindset with Product Delivery Discipline</h2>
+            <p className="text-xs uppercase tracking-[0.35em] text-emerald-500">About</p>
+            <h2 className="mt-3 text-3xl font-bold text-white">From fulfillment floor to backend engineering</h2>
             <p className="mt-4 text-sm leading-relaxed text-neutral-300">
-              {profileData.summary} I focus on building systems that are both understandable and
-              resilient under stress, then presenting that evidence in ways hiring teams can verify
-              quickly.
+              I completed a programming diploma and an honours computer science degree while working in Amazon fulfillment. Years in an operation where delays and mistakes reach real customers shaped how I build software: plan for failure, make problems visible, and recover cleanly.
             </p>
 
             <div className="mt-6 grid gap-4 md:grid-cols-3">

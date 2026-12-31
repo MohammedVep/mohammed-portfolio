@@ -1,20 +1,25 @@
 import Link from "next/link";
 import { blogPostsSorted } from "@/content/blog";
 
+const featuredSlugs = [
+  "scale-to-zero-without-losing-work",
+  "go-load-balancer-failure-handling",
+  "netpulse-incident-noise-reduction",
+];
+
 export default function BlogPreview() {
-  const latest = blogPostsSorted.slice(0, 3);
+  const latest = blogPostsSorted.filter((post) => featuredSlugs.includes(post.slug));
 
   return (
     <section id="blog-preview" className="border-t border-neutral-900 bg-black py-20">
       <div className="container mx-auto px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-xs font-mono uppercase tracking-[0.5em] text-emerald-500">
-              Engineering_Notes
+            <h2 className="text-3xl font-bold text-white">
+              Engineering Writing
             </h2>
             <p className="mt-3 max-w-3xl text-sm text-neutral-300">
-              Incident-style writeups that show architecture decisions, load behavior, bottleneck
-              analysis, and measurable outcomes.
+              How I approached specific design problems, and the tradeoffs I accepted.
             </p>
           </div>
           <Link
@@ -36,11 +41,6 @@ export default function BlogPreview() {
               </div>
               <h3 className="mt-2 text-lg font-bold text-neutral-100">{post.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-neutral-300">{post.summary}</p>
-
-              <div className="mt-3 space-y-1 text-[11px] text-emerald-300/90">
-                <p>- Problem, architecture, stress, resolution, impact</p>
-                <p>- Target teams: {post.targetCompanies.join(", ")}</p>
-              </div>
 
               <div className="mt-4">
                 <Link

@@ -1,6 +1,6 @@
 export const profileData = {
   name: "Mohammed Vepari",
-  title: "Backend & Infrastructure Engineer",
+  title: "Software Engineer, Backend & Cloud",
   location: "Brampton, ON",
   phone: "(416) 277-4564",
   email: "mohammedvepari@mohammed-vepari.dev",
@@ -17,5 +17,5 @@ export const profileData = {
   workAuthorization: "Legally authorized to work in Canada without employer sponsorship.",
   availability: "Available for on-site, hybrid, or remote roles (EST/EDT).",
   summary:
-    "Honours Bachelor of Computer Science (2026) @ Algoma University•  GPA 3.7/4.0 • Architecting fault-tolerant, auto-scaling distributed systems using Java, Go, Node, Kubernetes, and AWS Terraform.",
+    "Recent Honours Computer Science graduate who builds and deploys backend systems on AWS. My projects focus on what happens when things fail: retries, queues, alerts, and recovery.",
 } as const;
